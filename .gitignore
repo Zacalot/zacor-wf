@@ -1,0 +1,7 @@
+/target
+Cargo.lock
+.vscode/
+.idea/
+
+# Local dev-only dep overrides (paths to sibling zacor checkout)
+.cargo/config.toml

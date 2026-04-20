@@ -1,0 +1,227 @@
+name: wf
+version: "0.1.0"
+binary: wf
+description: "Wireframe package for zacor — topo docs, invariants, drafts, changes, skills, agents"
+protocol: true
+project-data: true
+build:
+  command: "cargo build --release --bin wf"
+  output: target/release
+commands:
+  skill:
+    description: "Serve a resolved skill prompt"
+    args:
+      name:
+        type: string
+        required: true
+      skill-args:
+        type: string
+        rest: true
+    output:
+      type: text
+      field: body
+      schema:
+        body: string
+  template:
+    description: "Serve a named reusable template"
+    args:
+      name:
+        type: string
+      list:
+        type: bool
+        flag: list
+    output:
+      type: text
+      field: body
+      schema:
+        body: string
+  init:
+    description: "Initialize .zr/wf/ project structure and generate skills"
+    args:
+      features:
+        type: string
+        default: "auto"
+    output:
+      type: record
+      schema:
+        status: string
+        features: string
+  new:
+    description: "Create a new pending change directory"
+    args:
+      name:
+        type: string
+        required: true
+    output:
+      type: record
+      schema:
+        name: string
+        path: string
+  status:
+    description: "Report project and change state"
+    output:
+      type: record
+      schema:
+        initialized: string
+        topo_docs: number
+        invariants: number
+        drafts: number
+        changes: string
+        archived: number
+  validate:
+    description: "Lint all knowledge artifacts"
+    output:
+      type: table
+      schema:
+        severity: string
+        file: string
+        message: string
+  check:
+    description: "CI validation gate"
+    output:
+      type: record
+      schema:
+        errors: number
+        warnings: number
+        status: string
+  list:
+    description: "List artifacts by type"
+    args:
+      topo:
+        type: bool
+      changes:
+        type: bool
+      drafts:
+        type: bool
+    output:
+      type: table
+      schema:
+        name: string
+        kind: string
+        detail: string
+  map:
+    description: "Extract code signatures via tree-sitter"
+    args:
+      path:
+        type: string
+      topo:
+        type: string
+        flag: topo
+    output:
+      type: table
+      schema:
+        file: string
+        kind: string
+        name: string
+        signature: string
+  topo:
+    description: "Topo doc commands"
+    commands:
+      list:
+        description: "List all topo docs with metadata"
+        output:
+          type: table
+          schema:
+            name: string
+            invariants: number
+            files: number
+            diagrams: number
+            kind: string
+      show:
+        description: "Show a topo doc with parsed metadata"
+        args:
+          name:
+            type: string
+            required: true
+        output:
+          type: record
+          schema:
+            name: string
+            content: string
+            invariants: number
+            files: number
+            diagrams: number
+            kind: string
+      tree:
+        description: "Show topo hierarchy as a tree"
+        args:
+          root:
+            type: string
+        output:
+          type: table
+          schema:
+            line: string
+      render:
+        description: "Render mermaid diagrams to SVG"
+        args:
+          name:
+            type: string
+        output:
+          type: table
+          schema:
+            source: string
+            output: string
+            section: string
+      dump:
+        description: "Dump topo docs and their referenced file contents"
+        args:
+          names:
+            type: string
+            rest: true
+        output:
+          type: text
+          field: body
+          schema:
+            body: string
+  diff:
+    description: "Show delta impact against current invariants"
+    args:
+      change:
+        type: string
+        required: true
+    output:
+      type: table
+      schema:
+        target: string
+        action: string
+        id: string
+        detail: string
+  formalize:
+    description: "Write summary for a pending change"
+    args:
+      change:
+        type: string
+        required: true
+      summary:
+        type: string
+        required: true
+    output:
+      type: record
+      schema:
+        name: string
+        summary: string
+  reconcile:
+    description: "Apply deltas to current topo docs"
+    args:
+      change:
+        type: string
+        required: true
+    output:
+      type: table
+      schema:
+        target: string
+        added: number
+        modified: number
+        removed: number
+  archive:
+    description: "Archive a completed change"
+    args:
+      change:
+        type: string
+        required: true
+    output:
+      type: record
+      schema:
+        name: string
+        archived_to: string
+        deltas_merged: number

@@ -1,0 +1,27 @@
+[package]
+name = "zr-wf"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Zacalot/zacor-wf"
+description = "Wireframe package for zacor — topo docs, invariants, drafts, changes, skills, agents"
+
+[lib]
+name = "zr_wf"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wf"
+path = "src/main.rs"
+
+[dependencies]
+zacor-package = { git = "https://github.com/Zacalot/zacor" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+
+[build-dependencies]
+zacor-package-build = { git = "https://github.com/Zacalot/zacor" }
+
+[dev-dependencies]
+tempfile = "3"
