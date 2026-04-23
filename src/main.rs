@@ -1,8 +1,26 @@
+use std::path::PathBuf;
+
 use zr_wf::args;
 use zr_wf::cmd;
 use zr_wf::workspace::Workspace;
 
 zacor_package::include_manifest!();
+
+// The dispatcher sets `ZR_PROJECT` / `ZR_DATA` to real host paths. Under wasm
+// dispatch, `std::env::current_dir()` returns `/` (no preopens), which would
+// push writes like `.gitignore` to the drive root.
+fn resolve_project_root() -> Result<PathBuf, String> {
+    if let Ok(root) = std::env::var("ZR_PROJECT") {
+        return Ok(PathBuf::from(root));
+    }
+    if let Ok(data) = std::env::var("ZR_DATA") {
+        let data_path = PathBuf::from(data);
+        if let Some(root) = data_path.parent().and_then(|zr| zr.parent()) {
+            return Ok(root.to_path_buf());
+        }
+    }
+    std::env::current_dir().map_err(|e| format!("failed to get cwd: {e}"))
+}
 
 fn main() {
     std::process::exit(zacor_package::protocol(
@@ -12,9 +30,9 @@ fn main() {
             let (records, exit_code) = match ctx.command() {
                 "init" => {
                     let a: args::InitArgs = ctx.args()?;
-                    let cwd = std::env::current_dir()
-                        .map_err(|e| format!("wf init: failed to get cwd: {e}"))?;
-                    (cmd::init::run_with_skills(&cwd, &a.features)?, 0)
+                    let project_root =
+                        resolve_project_root().map_err(|e| format!("wf init: {e}"))?;
+                    (cmd::init::run_with_skills(&project_root, &a.features)?, 0)
                 }
                 "new" => {
                     let a: args::NewArgs = ctx.args()?;
