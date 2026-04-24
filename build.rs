@@ -3,6 +3,8 @@ fn main() {
 
     PackageSpec::from_cargo("wf")
         .project_data()
+        .depends_package(PackageDependency::named("mermaid"))
+        .depends_package(PackageDependency::named("treesitter"))
         .skills("src/skills/prompts", "src/templates")
         .agents("src/agents/prompts", "src/templates")
         .command(

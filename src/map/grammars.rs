@@ -1,4 +1,4 @@
-/// Source extensions whose AST the host's `parse.tree-sitter` capability
+/// Source extensions whose AST the `treesitter` helper package
 /// can extract declarations from. Keep in sync with the host-side
 /// `parse_language_for_extension`.
 pub fn is_supported(ext: &str) -> bool {

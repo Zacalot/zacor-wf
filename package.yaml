@@ -4,6 +4,10 @@ binary: wf
 description: "Wireframe package for zacor — topo docs, invariants, drafts, changes, skills, agents"
 protocol: true
 project-data: true
+depends:
+  packages:
+    - name: mermaid
+    - name: treesitter
 build:
   command: "cargo build --release --bin wf"
   output: target/release

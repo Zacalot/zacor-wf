@@ -99,7 +99,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires capability peer (host's parse.tree-sitter)"]
+    #[ignore = "requires installed treesitter helper package"]
     fn map_file_path() {
         let (_tmp, ws) = setup_with_source();
         let result = run(&ws, Some("src/lib.rs"), None).unwrap();
@@ -108,7 +108,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires capability peer (host's parse.tree-sitter + fs.walk)"]
+    #[ignore = "requires installed treesitter helper package and fs.walk"]
     fn map_directory_path() {
         let (_tmp, ws) = setup_with_source();
         let result = run(&ws, Some("src"), None).unwrap();
@@ -116,7 +116,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires capability peer (host's parse.tree-sitter + fs.walk)"]
+    #[ignore = "requires installed treesitter helper package and fs.walk"]
     fn map_no_args_walks_project() {
         let (_tmp, ws) = setup_with_source();
         let result = run(&ws, None, None).unwrap();
@@ -124,7 +124,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires capability peer (host's parse.tree-sitter)"]
+    #[ignore = "requires installed treesitter helper package"]
     fn map_topo_mode() {
         let (tmp, ws) = setup_with_source();
 

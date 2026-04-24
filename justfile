@@ -3,7 +3,9 @@ default:
     @just --list
 
 # Build + install the wf wasm artifact into the zacor store. Requires
-# `zacor` to be on PATH (install it from the zacor repo first).
+# `zacor` to be on PATH (install it from the zacor repo first), and
+# assumes wf's helper package deps were installed via the root repo
+# `just install` flow or `cd ../zacor && just install`.
 install:
     cargo build --release --target wasm32-wasip1
     zacor install target/wasm32-wasip1/release/wf.wasm --force
